@@ -1,2 +1,2 @@
-[# gh repo clone DararithMen/operation-system-mgt
-Firebase](https://dararithmen.github.io/operation-system-mgt/)
+[# កម្មវិធីសម្រាប់ប្រើប្រាស់ជារបាយការណ៍ផ្ទាលខ្លួន
+](https://operations-system-mgt.firebaseapp.com/)
