@@ -9,6 +9,12 @@ const showSidebar = (toggleId, sidebarId, headerId, mainId) =>{
        toggle.addEventListener('click', ()=>{
            /* Show sidebar */
            sidebar.classList.toggle('show-sidebar')
+           if (sidebar.classList.contains('sidebar--menu-dropdown')) {
+               const isOpen = sidebar.classList.contains('show-sidebar')
+               toggle.setAttribute('aria-expanded', String(isOpen))
+               sidebar.setAttribute('aria-hidden', String(!isOpen))
+               return
+           }
            /* Add padding header */
            header.classList.toggle('left-pd')
            /* Add padding main */

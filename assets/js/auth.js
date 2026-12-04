@@ -72,7 +72,12 @@ function openHomePage(userData) {
   sessionStorage.setItem("currentUser", JSON.stringify(userData));
 
   setTimeout(() => {
-    window.location.href = "home.html";
+    const homeUrl = new URL("home.html", window.location.href);
+    if (window.parent !== window) {
+      window.parent.location.href = homeUrl.href;
+    } else {
+      window.location.href = homeUrl.href;
+    }
   }, 1000);
 }
 
