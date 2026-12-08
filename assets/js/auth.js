@@ -3,14 +3,14 @@ import { getDatabase, ref, set, get, child } from "https://www.gstatic.com/fireb
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCh0zr1ZsuUYtYnoto2ml-fLm7SWyRUCpM",
-  authDomain: "documents-y7-2.firebaseapp.com",
-  databaseURL: "https://documents-y7-2.firebaseio.com",
-  projectId: "documents-y7-2",
-  storageBucket: "documents-y7-2.appspot.com",
-  messagingSenderId: "7486379749",
-  appId: "1:7486379749:web:24b85c0e526d00a1e4260c",
-  measurementId: "G-GWBMNK558M"
+  apiKey: "AIzaSyBuP2ces5b9Rxykd87V6NIWiKy0fXSN-98",
+  authDomain: "operations-databases-mgt.firebaseapp.com",
+  databaseURL: "https://operations-databases-mgt-default-rtdb.firebaseio.com",
+  projectId: "operations-databases-mgt",
+  storageBucket: "operations-databases-mgt.firebasestorage.app",
+  messagingSenderId: "869108099674",
+  appId: "1:869108099674:web:a12c039e1d34ef43db8663",
+  measurementId: "G-D7R7Q503V5"
 };
 
 // Initialize Firebase & Realtime Database
