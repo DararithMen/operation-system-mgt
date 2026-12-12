@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayon Heritage - Delivery & Team Database</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="bg-slate-900 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 p-2.5 rounded-lg text-white font-bold text-xl shadow">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">Bayon Heritage Holding Group</h1>
+                    <p class="text-xs text-slate-400">Sale Delivery & Team Operation Database</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="switchTab('dashboard')" id="btn-tab-dashboard" class="px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white transition shadow-sm">
+                    <i class="fa-solid fa-chart-pie mr-1.5"></i> Dashboard
+                </button>
+                <button onclick="switchTab('database')" id="btn-tab-database" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-database mr-1.5"></i> Records & Database
+                </button>
+                <button onclick="switchTab('form')" id="btn-tab-form" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-plus-circle mr-1.5"></i> New Entry Form
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- Toast Notification Area -->
+        <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-emerald-600 text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 transition-all duration-300">
+            <i class="fa-solid fa-circle-check text-lg"></i>
+            <span id="toast-msg" class="text-sm font-medium">Operation completed successfully!</span>
+        </div>
+
+        <!-- TAB 1: DASHBOARD -->
+        <section id="tab-dashboard" class="space-y-6">
+            <!-- Summary Metric Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Deliveries</p>
+                        <h3 id="stat-total-records" class="text-2xl font-extrabold text-slate-900 mt-1">0</h3>
+                    </div>
+                    <div class="p-3 bg-indigo-50 text-indigo-600 rounded-xl text-xl">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Quantity (Bags)</p>
+                        <h3 id="stat-total-qty" class="text-2xl font-extrabold text-emerald-600 mt-1">0</h3>
+                    </div>
+                    <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl text-xl">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Regions Served</p>
+                        <h3 id="stat-total-regions" class="text-2xl font-extrabold text-amber-600 mt-1">0</h3>
+                    </div>
+                    <div class="p-3 bg-amber-50 text-amber-600 rounded-xl text-xl">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active Sales Persons</p>
+                        <h3 id="stat-total-salespersons" class="text-2xl font-extrabold text-blue-600 mt-1">0</h3>
+                    </div>
+                    <div class="p-3 bg-blue-50 text-blue-600 rounded-xl text-xl">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-column text-indigo-600"></i> Quantity by Region
+                    </h3>
+                    <div class="relative h-72">
+                        <canvas id="regionChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-indigo-600"></i> Deliveries by Item Name
+                    </h3>
+                    <div class="relative h-72 flex justify-center">
+                        <canvas id="itemChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: DATABASE TABLE & FILTERS -->
+        <section id="tab-database" class="hidden space-y-4">
+            <!-- Controls bar -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+                    <!-- Search bar -->
+                    <div class="relative flex-grow md:w-72">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-search"></i>
+                        </span>
+                        <input type="text" id="searchInput" oninput="filterRecords()" placeholder="Search customer, region, item..." class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <!-- Region Filter -->
+                    <select id="filterRegion" onchange="filterRecords()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">All Regions</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-2 w-full md:w-auto justify-end">
+                    <button onclick="loadSampleData()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate"></i> Reset Sample Data
+                    </button>
+                    <button onclick="exportCSV()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-file-excel"></i> Export CSV
+                    </button>
+                    <button onclick="switchTab('form'); resetForm();" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-plus"></i> Add Record
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                                <th class="p-3.5">Date</th>
+                                <th class="p-3.5">DN & SO #</th>
+                                <th class="p-3.5">Customer</th>
+                                <th class="p-3.5">Region</th>
+                                <th class="p-3.5">Item Name</th>
+                                <th class="p-3.5 text-right">Quantity</th>
+                                <th class="p-3.5">Sales Person</th>
+                                <th class="p-3.5 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTableBody" class="divide-y divide-slate-200 text-sm text-slate-700">
+                            <!-- Populated via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noResults" class="hidden p-8 text-center text-slate-500">
+                    No matching records found.
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: NEW / EDIT ENTRY FORM -->
+        <section id="tab-form" class="hidden max-w-2xl mx-auto">
+            <div class="bg-white p-6 sm:p-8 rounded-xl border border-slate-200 shadow-sm">
+                <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-200">
+                    <div>
+                        <h2 id="formTitle" class="text-lg font-bold text-slate-900">Add New Delivery Record</h2>
+                        <p class="text-xs text-slate-500">Fill in the delivery details to update the database.</p>
+                    </div>
+                    <button onclick="switchTab('database')" class="text-slate-400 hover:text-slate-600 text-sm">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <form id="deliveryForm" onsubmit="saveRecord(event)" class="space-y-4">
+                    <input type="hidden" id="recordId">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Date & Time</label>
+                            <input type="datetime-local" id="fieldDate" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Delivery Number (DN)</label>
+                            <input type="text" id="fieldDn" placeholder="e.g. DN26-004588" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Sales Order (SO #)</label>
+                            <input type="text" id="fieldSo" placeholder="e.g. SO26-002046" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Region</label>
+                            <input type="text" id="fieldRegion" placeholder="e.g. Takeo, Kampot" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Customer Name</label>
+                            <input type="text" id="fieldCustomer" placeholder="Customer Name" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Sales Person</label>
+                            <input type="text" id="fieldSalesperson" placeholder="Sales Person Name" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Item Name</label>
+                            <select id="fieldItemName" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="ជីគ្រាប់ពិសេសផែនដី (GF 50kg PK+)-">ជីគ្រាប់ពិសេសផែនដី (GF 50kg PK+)</option>
+                                <option value="អ៊ុយរ៉េក្បាលសិង្ហ (UF 25kg)">អ៊ុយរ៉េក្បាលសិង្ហ (UF 25kg)</option>
+                                <option value="ជីក្បាលសិង្ហ NPK 20-20-15 (25Kg)">ជីក្បាលសិង្ហ NPK 20-20-15 (25Kg)</option>
+                                <option value="ជីក្បាលសិង្ហមីដូរិ(ម្ស៉ៅ) Midori 015(25Kg)">ជីក្បាលសិង្ហមីដូរិ(ម្ស៉ៅ) Midori 015(25Kg)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Quantity (Bags)</label>
+                            <input type="number" id="fieldQty" placeholder="540" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Memo / Notes</label>
+                        <textarea id="fieldMemo" rows="2" placeholder="Additional delivery notes..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+
+                    <div class="flex justify-end gap-3 pt-4 border-t border-slate-200">
+                        <button type="button" onclick="switchTab('database')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg shadow-sm transition">
+                            Save Record
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto text-center text-xs text-slate-500">
+        Bayon Heritage Holding Group &copy; 2026. All rights reserved.
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Initial Sample Records
+        const defaultRecords = [
+            { id: 1, date: "2026-10-01T17:00", dn: "DN26-004588", so: "SO26-002046", customer: "ទិន ប៊ុនស្រ៊ី", region: "Takeo", itemName: "ជីគ្រាប់ពិសេសផែនដី (GF 50kg PK+)-", qty: 540, salesperson: "អេង សុភា​ព", memo: "ប្រាំរយសែសិបបាវគត់។ LD002" },
+            { id: 2, date: "2026-10-01T17:00", dn: "DN26-004570", so: "SO26-002052", customer: "ខ្នា សាវន", region: "Kratie", itemName: "ជីគ្រាប់ពិសេសផែនដី (GF 50kg PK+)-", qty: 640, salesperson: "ភឿន ផានិត", memo: "ប្រាំមួយរយសែសិបបាវគត់។ LD002" },
+            { id: 3, date: "2026-10-01T17:00", dn: "DN26-004589", so: "SO26-002050", customer: "ឡុម ភាព", region: "Prey Veng", itemName: "ជីគ្រាប់ពិសេសផែនដី (GF 50kg PK+)-", qty: 580, salesperson: "សំអុល ចាន់រី", memo: "ប្រាំរយហាសិបបាវគត់។ LD002" },
+            { id: 4, date: "2026-10-01T17:00", dn: "DN26-004590", so: "SO26-002028", customer: "ខួយ គឹមអាទ", region: "Kampot", itemName: "អ៊ុយរ៉េក្បាលសិង្ហ (UF 25kg)", qty: 280, salesperson: "ទេស រដ្ឋា", memo: "ពីររយប៉ែតសិបបាវគត់។ LD002" },
+            { id: 5, date: "2026-10-01T17:00", dn: "DN26-004591", so: "SO26-002030", customer: "ខួយ គឹមអាទ", region: "Kampot", itemName: "ជីក្បាលសិង្ហ NPK 20-20-15 (25Kg)", qty: 120, salesperson: "ទេស រដ្ឋា", memo: "មួយរយម្ភៃបាវគត់។ LD002" },
+            { id: 6, date: "2026-10-01T17:00", dn: "DN26-004592", so: "SO26-001720", customer: "ហេង សុខឃាម", region: "Svay Rieng", itemName: "អ៊ុយរ៉េក្បាលសិង្ហ (UF 25kg)", qty: 720, salesperson: "គង់ ញ៉េន", memo: "ប្រាំពីររយសែសិបបាវគត់។ LD002" }
+        ];
+
+        let records = JSON.parse(localStorage.getItem('bayon_records')) || defaultRecords;
+        let regionChartInstance = null;
+        let itemChartInstance = null;
+
+        // Tab Switching
+        function switchTab(tabId) {
+            ['dashboard', 'database', 'form'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`btn-tab-${t}`);
+                if (btn) {
+                    btn.className = "px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+                }
+            });
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white transition shadow-sm";
+            }
+
+            if (tabId === 'database') {
+                renderTable();
+                populateRegionFilter();
+            } else if (tabId === 'dashboard') {
+                updateDashboard();
+            }
+        }
+
+        // Show Notification Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Render Database Table
+        function renderTable(filteredData = null) {
+            const tbody = document.getElementById('dataTableBody');
+            const dataToRender = filteredData || records;
+            const noResults = document.getElementById('noResults');
+            
+            tbody.innerHTML = '';
+            if (dataToRender.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            dataToRender.forEach((item) => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition border-b border-slate-100";
+                tr.innerHTML = `
+                    <td class="p-3.5 text-xs text-slate-500">${item.date.replace('T', ' ')}</td>
+                    <td class="p-3.5 font-medium text-slate-800">${item.dn}<br><span class="text-xs font-normal text-slate-500">${item.so}</span></td>
+                    <td class="p-3.5 font-semibold text-slate-900">${item.customer}</td>
+                    <td class="p-3.5"><span class="px-2.5 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-medium">${item.region}</span></td>
+                    <td class="p-3.5 text-slate-700 max-w-xs truncate">${item.itemName}</td>
+                    <td class="p-3.5 text-right font-bold text-emerald-600">${item.qty.toLocaleString()}</td>
+                    <td class="p-3.5 text-slate-600">${item.salesperson || '-'}</td>
+                    <td class="p-3.5 text-center">
+                        <div class="flex justify-center gap-2">
+                            <button onclick="editRecord(${item.id})" class="p-1.5 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 rounded text-slate-600 transition" title="Edit">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button onclick="deleteRecord(${item.id})" class="p-1.5 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 rounded text-slate-600 transition" title="Delete">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Populate Region dropdown filter
+        function populateRegionFilter() {
+            const select = document.getElementById('filterRegion');
+            const regions = [...new Set(records.map(r => r.region))];
+            const currentVal = select.value;
+            select.innerHTML = '<option value="">All Regions</option>';
+            regions.forEach(reg => {
+                const opt = document.createElement('option');
+                opt.value = reg;
+                opt.textContent = reg;
+                if (reg === currentVal) opt.selected = true;
+                select.appendChild(opt);
+            });
+        }
+
+        // Filter Records
+        function filterRecords() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const selectedRegion = document.getElementById('filterRegion').value;
+
+            const filtered = records.filter(item => {
+                const matchesQuery = item.customer.toLowerCase().includes(query) ||
+                                     item.region.toLowerCase().includes(query) ||
+                                     item.dn.toLowerCase().includes(query) ||
+                                     item.so.toLowerCase().includes(query) ||
+                                     item.itemName.toLowerCase().includes(query);
+                const matchesRegion = selectedRegion === "" || item.region === selectedRegion;
+                return matchesQuery && matchesRegion;
+            });
+
+            renderTable(filtered);
+        }
+
+        // Reset Form
+        function resetForm() {
+            document.getElementById('deliveryForm').reset();
+            document.getElementById('recordId').value = '';
+            document.getElementById('formTitle').innerText = 'Add New Delivery Record';
+            // Default current date-time
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            document.getElementById('fieldDate').value = now.toISOString().slice(0,16);
+        }
+
+        // Edit Record
+        function editRecord(id) {
+            const item = records.find(r => r.id === id);
+            if (!item) return;
+
+            document.getElementById('recordId').value = item.id;
+            document.getElementById('fieldDate').value = item.date;
+            document.getElementById('fieldDn').value = item.dn;
+            document.getElementById('fieldSo').value = item.so;
+            document.getElementById('fieldRegion').value = item.region;
+            document.getElementById('fieldCustomer').value = item.customer;
+            document.getElementById('fieldSalesperson').value = item.salesperson || '';
+            document.getElementById('fieldItemName').value = item.itemName;
+            document.getElementById('fieldQty').value = item.qty;
+            document.getElementById('fieldMemo').value = item.memo || '';
+
+            document.getElementById('formTitle').innerText = 'Edit Delivery Record';
+            switchTab('form');
+        }
+
+        // Save Record (Create or Update)
+        function saveRecord(e) {
+            e.preventDefault();
+            const id = document.getElementById('recordId').value;
+            const newItem = {
+                id: id ? parseInt(id) : Date.now(),
+                date: document.getElementById('fieldDate').value,
+                dn: document.getElementById('fieldDn').value,
+                so: document.getElementById('fieldSo').value,
+                region: document.getElementById('fieldRegion').value,
+                customer: document.getElementById('fieldCustomer').value,
+                salesperson: document.getElementById('fieldSalesperson').value,
+                itemName: document.getElementById('fieldItemName').value,
+                qty: parseInt(document.getElementById('fieldQty').value) || 0,
+                memo: document.getElementById('fieldMemo').value
+            };
+
+            if (id) {
+                const index = records.findIndex(r => r.id === parseInt(id));
+                if (index !== -1) records[index] = newItem;
+                showToast("Record updated successfully!");
+            } else {
+                records.unshift(newItem);
+                showToast("New record added successfully!");
+            }
+
+            localStorage.setItem('bayon_records', JSON.stringify(records));
+            switchTab('database');
+        }
+
+        // Delete Record
+        function deleteRecord(id) {
+            if (confirm("Are you sure you want to delete this delivery record?")) {
+                records = records.filter(r => r.id !== id);
+                localStorage.setItem('bayon_records', JSON.stringify(records));
+                renderTable();
+                updateDashboard();
+                showToast("Record deleted successfully.");
+            }
+        }
+
+        // Load Sample Data
+        function loadSampleData() {
+            if (confirm("Reset database to original sample records?")) {
+                records = JSON.parse(JSON.stringify(defaultRecords));
+                localStorage.setItem('bayon_records', JSON.stringify(records));
+                renderTable();
+                updateDashboard();
+                showToast("Database reset to sample records.");
+            }
+        }
+
+        // Export to CSV
+        function exportCSV() {
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Date,DN,SO,Customer,Region,Item Name,Quantity,Sales Person,Memo\r\n";
+
+            records.forEach(r => {
+                const row = [r.date, r.dn, r.so, `"${r.customer}"`, `"${r.region}"`, `"${r.itemName}"`, r.qty, `"${r.salesperson}"`, `"${r.memo}"`];
+                csvContent += row.join(",") + "\r\n";
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "Bayon_Delivery_Records.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("CSV Export generated successfully!");
+        }
+
+        // Update Dashboard Statistics & Charts
+        function updateDashboard() {
+            document.getElementById('stat-total-records').innerText = records.length;
+            const totalQty = records.reduce((sum, r) => sum + r.qty, 0);
+            document.getElementById('stat-total-qty').innerText = totalQty.toLocaleString();
+            const totalRegions = [...new Set(records.map(r => r.region))].length;
+            document.getElementById('stat-total-regions').innerText = totalRegions;
+            const totalSalespersons = [...new Set(records.map(r => r.salesperson).filter(Boolean))].length;
+            document.getElementById('stat-total-salespersons').innerText = totalSalespersons;
+
+            // Region breakdown for Chart
+            const regionData = {};
+            records.forEach(r => {
+                regionData[r.region] = (regionData[r.region] || 0) + r.qty;
+            });
+
+            // Item breakdown for Chart
+            const itemData = {};
+            records.forEach(r => {
+                const shortName = r.itemName.split(' ')[0] + ' ' + (r.itemName.split(' ')[1] || '');
+                itemData[shortName] = (itemData[shortName] || 0) + r.qty;
+            });
+
+            // Render Region Chart
+            const ctxRegion = document.getElementById('regionChart').getContext('2d');
+            if (regionChartInstance) regionChartInstance.destroy();
+            regionChartInstance = new Chart(ctxRegion, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(regionData),
+                    datasets: [{
+                        label: 'Total Quantity (Bags)',
+                        data: Object.values(regionData),
+                        backgroundColor: '#6366f1',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Render Item Chart
+            const ctxItem = document.getElementById('itemChart').getContext('2d');
+            if (itemChartInstance) itemChartInstance.destroy();
+            itemChartInstance = new Chart(ctxItem, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(itemData),
+                    datasets: [{
+                        data: Object.values(itemData),
+                        backgroundColor: ['#6366f1', '#10b981', '#f59e0b', '#3b82f6', '#ec4899']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+                }
+            });
+        }
+
+        // Initialize dashboard on load
+        window.onload = function() {
+            updateDashboard();
+        };
+    </script>
+</body>
+</html>

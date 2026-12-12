@@ -1,9 +1,13 @@
 {
+  "database": {
+    "rules": "database.rules.json"
+  },
   "hosting": {
-    "site": "operations-databases-mgt",
+    "site": "operations-system-mgt",
     "public": ".",
     "ignore": [
       "firebase.json",
+      "database.rules.json",
       "**/.*",
       "**/node_modules/**"
     ]
