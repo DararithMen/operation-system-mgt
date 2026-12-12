@@ -2,7 +2,7 @@ import { getApp, getApps, initializeApp } from "https://www.gstatic.com/firebase
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import { getDatabase } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-cconst firebaseConfig = {
+const firebaseConfig = {
   apiKey: "AIzaSyBuP2ces5b9Rxykd87V6NIWiKy0fXSN-98",
   authDomain: "operations-databases-mgt.firebaseapp.com",
   databaseURL: "https://operations-databases-mgt-default-rtdb.firebaseio.com",

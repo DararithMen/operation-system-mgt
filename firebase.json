@@ -4,7 +4,7 @@
   },
   "hosting": {
     "site": "operations-databases-mgt",
-    "public": "public",
+    "public": ".",
     "ignore": [
       "firebase.json",
       "database.rules.json",
