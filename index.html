@@ -207,6 +207,8 @@
          padding-block: 1.25rem;
          z-index: 950;
          border-radius: 0.75rem;
+         border: 1px solid rgba(148, 163, 184, 0.2);
+         background: var(--body-color, #ffffff);
          box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
          overflow-y: auto;
          opacity: 0;
@@ -226,16 +228,129 @@
       .sidebar--menu-dropdown .sidebar__container {
          height: auto;
          overflow: visible;
+         row-gap: 1.25rem;
       }
 
       .sidebar--menu-dropdown .sidebar__content {
          overflow: visible;
+         row-gap: 1.25rem;
+         padding-inline: 0.5rem;
       }
 
       .sidebar--menu-dropdown .sidebar__info,
       .sidebar--menu-dropdown .sidebar__link span {
          display: block;
          opacity: 1;
+      }
+
+      .sidebar--menu-dropdown .sidebar__user {
+         grid-template-columns: 50px minmax(0, 1fr);
+         margin-inline: 0.75rem;
+         padding: 0.85rem;
+         border-radius: 0.85rem;
+         background: linear-gradient(135deg, rgba(37, 99, 235, 0.11), rgba(37, 99, 235, 0.035));
+      }
+
+      .sidebar--menu-dropdown .sidebar__info {
+         min-width: 0;
+      }
+
+      .sidebar--menu-dropdown .sidebar__info h3 {
+         font-size: 0.95rem;
+         line-height: 1.3;
+      }
+
+      .sidebar--menu-dropdown .sidebar__info span {
+         display: block;
+         line-height: 1.35;
+         overflow-wrap: anywhere;
+      }
+
+      .sidebar--menu-dropdown .sidebar__title {
+         margin-bottom: 0.65rem;
+         padding-left: 0.75rem;
+         color: var(--text-color, #64748b);
+         letter-spacing: 0.08em;
+      }
+
+      .sidebar--menu-dropdown .sidebar__list,
+      .sidebar--menu-dropdown .sidebar__actions {
+         row-gap: 0.25rem;
+      }
+
+      .sidebar--menu-dropdown .sidebar__link {
+         display: flex;
+         align-items: center;
+         gap: 0.8rem;
+         width: calc(100% - 0.5rem);
+         min-height: 2.75rem;
+         box-sizing: border-box;
+         margin-inline: 0.25rem;
+         padding: 0.65rem 0.8rem;
+         border-radius: 0.7rem;
+         transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      }
+
+      .sidebar--menu-dropdown .sidebar__link:hover {
+         background-color: rgba(37, 99, 235, 0.08);
+         color: var(--first-color, #2563eb);
+         transform: translateX(2px);
+      }
+
+      .sidebar--menu-dropdown .sidebar__link.active-link {
+         background-color: rgba(37, 99, 235, 0.1);
+         color: var(--first-color, #2563eb);
+      }
+
+      .sidebar--menu-dropdown .sidebar__link.active-link::after {
+         left: 0.4rem;
+         width: 3px;
+         height: 1.2rem;
+         border-radius: 999px;
+      }
+
+      .sidebar--menu-dropdown .sidebar__dropdown {
+         border-radius: 0.7rem;
+      }
+
+      .sidebar--menu-dropdown .sidebar__dropdown-btn {
+         text-align: left;
+      }
+
+      .sidebar--menu-dropdown .sidebar__link .sidebar__dropdown-left {
+         display: flex;
+         align-items: center;
+         min-width: 0;
+      }
+
+      .sidebar--menu-dropdown .sidebar__dropdown-arrow {
+         flex: 0 0 auto;
+         color: var(--text-color, #64748b);
+      }
+
+      .sidebar--menu-dropdown .sidebar__sublist {
+         margin-inline: 0.5rem;
+         padding: 0.25rem 0 0.35rem 0.55rem;
+         border-left: 1px solid rgba(148, 163, 184, 0.3);
+         row-gap: 0.2rem;
+      }
+
+      .sidebar--menu-dropdown .sidebar__sublink {
+         min-height: 2.45rem;
+         padding: 0.55rem 0.65rem;
+         border-radius: 0.55rem;
+      }
+
+      .sidebar--menu-dropdown .sidebar__sublink:hover,
+      .sidebar--menu-dropdown .sidebar__sublink.active-link {
+         background-color: rgba(37, 99, 235, 0.08);
+         color: var(--first-color, #2563eb);
+      }
+
+      .sidebar--menu-dropdown .sidebar__link:focus-visible,
+      .sidebar--menu-dropdown .sidebar__sublink:focus-visible {
+         outline: 2px solid var(--first-color, #2563eb);
+         outline-offset: 2px;
       }
 
       .sidebar__actions button {
@@ -428,14 +543,15 @@
                   <!-- Dropdown List ទី១: Reports -->
                   <div class="sidebar__dropdown" id="reportsDropdown">
                      <button type="button" class="sidebar__link sidebar__dropdown-btn"
-                        onclick="toggleSidebarDropdown('reportsDropdown')">
+                        onclick="toggleSidebarDropdown('reportsDropdown')" aria-expanded="false"
+                        aria-controls="reportsSublist">
                         <span class="sidebar__dropdown-left">
                            <i class="ri-wallet-3-fill"></i>
                            <span>Reports</span>
                         </span>
                         <i class="ri-arrow-down-s-line sidebar__dropdown-arrow"></i>
                      </button>
-                     <div class="sidebar__sublist">
+                     <div class="sidebar__sublist" id="reportsSublist">
                         <a href="javascript:void(0)" onclick="loadPageInFrame('glreports.html', this)"
                            class="sidebar__sublink">
                            <i class="ri-file-text-line"></i>
@@ -457,14 +573,15 @@
                   <!-- Dropdown List ទី២: Warehouse & Inventory -->
                   <div class="sidebar__dropdown" id="warehouseDropdown">
                      <button type="button" class="sidebar__link sidebar__dropdown-btn"
-                        onclick="toggleSidebarDropdown('warehouseDropdown')">
+                        onclick="toggleSidebarDropdown('warehouseDropdown')" aria-expanded="false"
+                        aria-controls="warehouseSublist">
                         <span class="sidebar__dropdown-left">
                            <i class="ri-archive-drawer-fill"></i>
                            <span>Warehouse</span>
                         </span>
                         <i class="ri-arrow-down-s-line sidebar__dropdown-arrow"></i>
                      </button>
-                     <div class="sidebar__sublist">
+                     <div class="sidebar__sublist" id="warehouseSublist">
                         <a href="javascript:void(0)" onclick="loadPageInFrame('inventory.html', this)"
                            class="sidebar__sublink">
                            <i class="ri-stack-line"></i>
@@ -575,7 +692,11 @@
       function toggleSidebarDropdown(dropdownId) {
          const dropdown = document.getElementById(dropdownId);
          if (dropdown) {
-            dropdown.classList.toggle('dropdown-open');
+            const isOpen = dropdown.classList.toggle('dropdown-open');
+            const button = dropdown.querySelector('.sidebar__dropdown-btn');
+            if (button) {
+               button.setAttribute('aria-expanded', String(isOpen));
+            }
          }
       }
 
