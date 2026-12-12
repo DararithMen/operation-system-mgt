@@ -3,13 +3,12 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 
 module.exports = {
-  // កែ entry point ទៅតាម file JS ចម្បងរបស់អ្នក (បើមិនមាន src/index.js ទេ អាចប្រើ ./assets/js/auth.js ឬ entry ពិតប្រាកដ)
-  entry: './src/index.js',
+  // ផ្លាស់ប្តូរទៅ file JS ដែលមានពិតប្រាកដក្នុង repo របស់អ្នក
+  entry: './assets/auth.js',
   output: {
     filename: 'bundle.js',
     path: path.resolve(__dirname, 'public'),
     publicPath: './',
-    // ប្រុងប្រយ័ត្ន៖ ដាក់ clean: false ដើម្បីកុំឱ្យ Webpack លុប file ផ្សេងៗក្នុង public/ ដែលមិនបានគ្រប់គ្រងដោយ Webpack
     clean: false,
   },
   plugins: [
@@ -20,16 +19,10 @@ module.exports = {
     }),
     new CopyWebpackPlugin({
       patterns: [
-        {
-          from: 'glreports.html',
-          to: 'glreports.html',
-          noErrorOnMissing: true,
-        },
-        {
-          from: 'assets',
-          to: 'assets',
-          noErrorOnMissing: true,
-        },
+        { from: 'login.html', to: 'login.html', noErrorOnMissing: true },
+        { from: 'glreports.html', to: 'glreports.html', noErrorOnMissing: true },
+        { from: 'dialy-ODM-re.html', to: 'dialy-ODM-re.html', noErrorOnMissing: true },
+        { from: 'assets', to: 'assets', noErrorOnMissing: true },
       ],
     }),
   ],
