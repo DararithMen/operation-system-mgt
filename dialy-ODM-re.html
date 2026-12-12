@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="km">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,9 @@
     <title>របាយការណ៍បែងចែកកំលាំង និងលទ្ធផលការងារប្រចាំថ្ងៃ</title>
     <link rel="stylesheet" href="assets/css/remixicon.css">
     <!-- Google Fonts for Khmer Language -->
-    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&family=Khmer+OS+Siemreap&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&family=Khmer+OS+Siemreap&display=swap"
+        rel="stylesheet">
     <!-- REMIXICONS -->
 
     <!-- html2canvas -->
@@ -75,7 +78,7 @@
             flex-wrap: wrap;
             align-items: center;
         }
-		
+
         .toolbar-left {
             display: flex;
             align-items: center;
@@ -129,16 +132,55 @@
             transform: translateY(0);
         }
 
-        .btn-add { background-color: #2563eb; color: #ffffff; }
-        .btn-save { background-color: #16a34a; color: #ffffff; }
-        .btn-savedata { background-color: #0d9488; color: #ffffff; }
-        .btn-clear { background-color: #dc2626; color: #ffffff; }
-        .btn-print { background-color: #475569; color: #ffffff; }
-        .btn-image { background-color: #7c3aed; color: #ffffff; }
-        .btn-theme { background-color: #e2e8f0; color: #0f172a; }
-        body.dark-theme .btn-theme { background-color: #334155; color: #f8fafc; }
-        .btn-logout { background-color: #fee2e2; color: #b91c1c; }
-        body.dark-theme .btn-logout { background-color: #450a0a; color: #fca5a5; }
+        .btn-add {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .btn-save {
+            background-color: #16a34a;
+            color: #ffffff;
+        }
+
+        .btn-savedata {
+            background-color: #0d9488;
+            color: #ffffff;
+        }
+
+        .btn-clear {
+            background-color: #dc2626;
+            color: #ffffff;
+        }
+
+        .btn-print {
+            background-color: #475569;
+            color: #ffffff;
+        }
+
+        .btn-image {
+            background-color: #7c3aed;
+            color: #ffffff;
+        }
+
+        .btn-theme {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+
+        body.dark-theme .btn-theme {
+            background-color: #334155;
+            color: #f8fafc;
+        }
+
+        .btn-logout {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+
+        body.dark-theme .btn-logout {
+            background-color: #450a0a;
+            color: #fca5a5;
+        }
 
         /* Document Header Section */
         .header-flex {
@@ -164,7 +206,8 @@
             object-fit: contain;
         }
 
-        .date-box, .shift-box {
+        .date-box,
+        .shift-box {
             display: flex;
             align-items: center;
             gap: 6px;
@@ -172,7 +215,8 @@
             font-size: 13px;
         }
 
-        .date-box input, .shift-box select {
+        .date-box input,
+        .shift-box select {
             border: 1px solid var(--border-color);
             background-color: var(--container-bg);
             color: var(--text-color);
@@ -223,7 +267,8 @@
             min-width: 760px;
         }
 
-        th, td {
+        th,
+        td {
             border: 1px solid var(--border-color);
             padding: 8px 9px;
             text-align: center;
@@ -274,10 +319,25 @@
             padding: 3px 0 3px 10px;
         }
 
-        .bg-amber-50 { background-color: #fef9c3 !important; color: #0f172a !important; }
-        .bg-amber-100 { background-color: #fef08a !important; color: #0f172a !important; }
-        .bg-rose-50 { background-color: #ffe4e6 !important; color: #0f172a !important; }
-        .bg-emerald-50 { background-color: #e0e7ff !important; color: #1e1b4b !important; }
+        .bg-amber-50 {
+            background-color: #fef9c3 !important;
+            color: #0f172a !important;
+        }
+
+        .bg-amber-100 {
+            background-color: #fef08a !important;
+            color: #0f172a !important;
+        }
+
+        .bg-rose-50 {
+            background-color: #ffe4e6 !important;
+            color: #0f172a !important;
+        }
+
+        .bg-emerald-50 {
+            background-color: #e0e7ff !important;
+            color: #1e1b4b !important;
+        }
 
         .highlight-amount {
             background-color: #f3e8ff !important;
@@ -296,7 +356,8 @@
             min-width: 300px;
         }
 
-        input.editable-cell, select.editable-cell {
+        input.editable-cell,
+        select.editable-cell {
             width: 100%;
             min-height: 36px;
             border: 1px solid transparent;
@@ -310,12 +371,14 @@
             transition: all 0.2s ease;
         }
 
-        input.editable-cell:hover, select.editable-cell:hover {
+        input.editable-cell:hover,
+        select.editable-cell:hover {
             background-color: var(--hover-bg);
             border-color: var(--border-color);
         }
 
-        input.editable-cell:focus, select.editable-cell:focus {
+        input.editable-cell:focus,
+        select.editable-cell:focus {
             outline: none;
             border-color: #2563eb;
             background: var(--container-bg);
@@ -377,7 +440,7 @@
                 align-items: center;
             }
 
-            .header-flex > div:nth-child(2) {
+            .header-flex>div:nth-child(2) {
                 order: 3;
                 flex: 1 1 100%;
             }
@@ -399,11 +462,13 @@
                 margin-bottom: 12px;
             }
 
-            th, td {
+            th,
+            td {
                 padding: 8px;
             }
 
-            input.editable-cell, select.editable-cell {
+            input.editable-cell,
+            select.editable-cell {
                 min-height: 40px;
                 font-size: 14px;
             }
@@ -439,11 +504,13 @@
                 height: 46px;
             }
 
-            .date-box, .shift-box {
+            .date-box,
+            .shift-box {
                 font-size: 12px;
             }
 
-            .date-box input, .shift-box select {
+            .date-box input,
+            .shift-box select {
                 max-width: 155px;
                 font-size: 14px;
             }
@@ -466,13 +533,32 @@
         }
 
         @media print {
-            .toolbar { display: none !important; }
-            body { background: #ffffff; padding: 0; color: #000000; }
-            .container { box-shadow: none; border: none; padding: 0; width: 100% !important; max-width: 100% !important; }
-            .table-responsive { overflow: visible !important; border: none; }
+            .toolbar {
+                display: none !important;
+            }
+
+            body {
+                background: #ffffff;
+                padding: 0;
+                color: #000000;
+            }
+
+            .container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .table-responsive {
+                overflow: visible !important;
+                border: none;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <!-- Main Report Canvas Sheet -->
@@ -487,13 +573,21 @@
 
             <div class="toolbar-actions">
                 <button type="button" class="btn btn-add" onclick="addRow()"><i class="ri-add-line"></i> Add</button>
-                <button type="button" class="btn btn-save" onclick="submitData()"><i class="ri-save-3-line"></i> Save</button>
-                <button type="button" class="btn btn-savedata" onclick="saveToLocalStorage(); alert('បានរក្សារទម្រង់ជោគជ័យ');"><i class="ri-bookmark-3-line"></i> រក្សាទម្រង់</button>
-                <button type="button" class="btn btn-clear" onclick="clearLocalStorage()"><i class="ri-delete-bin-6-line"></i> Clear</button>
-                <button type="button" class="btn btn-print" onclick="window.print()"><i class="ri-printer-line"></i> Print</button>
-                <button type="button" class="btn btn-image" onclick="convertToImage()"><i class="ri-image-line"></i> Image</button>
-                <button type="button" class="btn btn-theme" id="theme-button" onclick="toggleTheme()"><i class="ri-moon-clear-fill" id="theme-icon"></i> Theme</button>
-                <button type="button" class="btn btn-logout" onclick="logout()"><i class="ri-logout-box-r-line"></i> Log Out</button>
+                <button type="button" class="btn btn-save" onclick="submitData()"><i class="ri-save-3-line"></i>
+                    Save</button>
+                <button type="button" class="btn btn-savedata"
+                    onclick="saveToLocalStorage(); alert('បានរក្សារទម្រង់ជោគជ័យ');"><i class="ri-bookmark-3-line"></i>
+                    រក្សាទម្រង់</button>
+                <button type="button" class="btn btn-clear" onclick="clearLocalStorage()"><i
+                        class="ri-delete-bin-6-line"></i> Clear</button>
+                <button type="button" class="btn btn-print" onclick="window.print()"><i class="ri-printer-line"></i>
+                    Print</button>
+                <button type="button" class="btn btn-image" onclick="convertToImage()"><i class="ri-image-line"></i>
+                    Image</button>
+                <button type="button" class="btn btn-theme" id="theme-button" onclick="toggleTheme()"><i
+                        class="ri-moon-clear-fill" id="theme-icon"></i> Theme</button>
+                <button type="button" class="btn btn-logout" onclick="logout()"><i class="ri-logout-box-r-line"></i> Log
+                    Out</button>
             </div>
         </div>
 
@@ -533,23 +627,23 @@
                         <th rowspan="2" style="width: 65px;">ទីតាំងឃ្លាំង</th>
                         <th rowspan="2" style="width: 55px;">កម្លាំងសរុប</th>
                         <th colspan="5">បែងចែកកម្លាំង<br>Staff Arrangements</th>
-						<th colspan="4">ឧបករណ៍សម្ភារៈនិងលទ្ធផលការងារ</th>
+                        <th colspan="4">ឧបករណ៍សម្ភារៈនិងលទ្ធផលការងារ</th>
                         <th rowspan="2" style="width: 65px;">លទ្ធផល</th>
                         <th rowspan="2" style="width: 160px;">បរិយាយ<br>Description</th>
                     </tr>
                     <tr>
-						
+
                         <th style="width: 38px;">អ្នកវេចខ្ចប់ Packaging</th>
                         <th style="width: 38px;">អ្នកថ្ពក់ដៃ HookingJB</th>
                         <th style="width: 38px;">អ្នកវះគូថ InputHooper</th>
                         <th style="width: 38px;">អ្នកបើកហ្វក់លីស Forklift</th>
                         <th style="width: 38px;">អ្នកបើកឡាន2.5T Truck 2.5t</th>
-						
-						 <th style="width: 52px;">ហ្វកលីស</th>
+
+                        <th style="width: 52px;">ហ្វកលីស</th>
                         <th style="width: 56px;">ម៉ាស៊ីនដេរ</th>
                         <th style="width: 60px;">ជីថ្លឹង300kg</th>
                         <th style="width: 52px;">ជីថ្លឹង 3T</th>
-                      
+
                     </tr>
                 </thead>
                 <tbody id="tableBody">
@@ -572,8 +666,10 @@
             <div class="signature-inner">
                 <div>Prepared by</div>
                 <div style="height: 28px;"></div>
-                <div><input type="text" class="editable-cell font-bold" id="preparedName" value="Name: Men Dararith" oninput="saveToLocalStorage()"></div>
-                <div><input type="text" class="editable-cell" id="preparedPos" value="Supervisor" oninput="saveToLocalStorage()"></div>
+                <div><input type="text" class="editable-cell font-bold" id="preparedName" value="Name: Men Dararith"
+                        oninput="saveToLocalStorage()"></div>
+                <div><input type="text" class="editable-cell" id="preparedPos" value="Supervisor"
+                        oninput="saveToLocalStorage()"></div>
             </div>
         </div>
     </div>
@@ -603,15 +699,20 @@
 
         // Form Script Logic
         const workOptionsList = [
-            "ប្រធានផ្នែក W.H Suppervisor",
-            "ប្រធានផ្នែក Granular line",
-            "ការងារដំណើរការផលិតកម្ម ឌីស១",
-            "ការងារដំណើរការផលិតកម្ម ឌីស២",
-            "វេចខ្ចប់ ជីគ្រាប់ពិសេស(GF 50kg PK+)",
-            "វេចខ្ចប់ ជីគ្រាប់ធម្មតា(GF 50kg PK)",
-            "វេចខ្ចប់ ជីគ្រាប់ធម្មតា (GF 800kg PK)",
-            "រែងជី (GF- 800kg/JB PK)",
-            "រៀបឡូត៍ជីគ្រាប់បាវ50គីឡូ",
+            "-- ជ្រើសរើស --",
+            "ប្រធានក្រុម Team Leader",
+            "ការងារដំណើរការផលិតជី NPK",
+            "Packgagin FG-Urea 25kg",
+            "Packaging FG-Urea 50kg",
+            "Packaging FG-DAP - 25kg",
+            "Packaging FG-NPK-16-16-16-25kg",
+            "Packaging FG-NPK-15-15-15-25kg ",
+            "Packaging FG-MIDORI-គ្រាប់ - 25kg",
+            "Packaging FG-MIDORI-គ្រាប់ - 1,000 kg",
+            "Packaging FG-MIDORI-ម្សៅ  - 25kg",
+            "Packaging FG-ជីម្សៅ  - 50kg ​(​ JOF )",
+            "Packaging FG-ជីម្សៅ  - 50kg ​(​ EOF )",
+            "រៀបឡូត៍ជីគីឡូ",
             "ការងារផ្សេងៗ",
             "អវត្តមាន"
         ];
@@ -631,11 +732,11 @@
 
             const selVal = data ? data.work : "-";
             const wHouse = data ? data.warehouse : "ODM";
-			
+
             const pkg = data ? data.pkg : "-";
             const hookingjb = data ? data.hookingjb : "-";
             const in1 = data ? data.in1 : "-";
-			const forkdriver = data ? data.forkdriver : "-";
+            const forkdriver = data ? data.forkdriver : "-";
             const truck = data ? data.truck : "-";
             const fork = data ? data.fork : "-";
             const sw = data ? data.sw : "-";
@@ -681,9 +782,9 @@
         function updateWorkData(selectElement) {
             const selectedValue = selectElement.value;
             const row = selectElement.closest('tr');
-            if (selectedValue === "ការងារដំណើរការផលិតកម្ម ឌីស១") {
+            if (selectedValue === "ការងារដំណើរការផលិតជី NPK") {
                 row.querySelector('.col-packaging').value = 3;
-                row.querySelector('.col-input1').value = 2;
+                row.querySelector('.col-input1').value = 1;
                 row.querySelector('.col-forkdriver').value = 1;
                 row.querySelector('.col-hookingjb').value = 1;
             }
@@ -698,7 +799,7 @@
                 const selectedVal = selectEl ? selectEl.value : "";
                 const tLaborInput = row.querySelector('.total-labor');
 
-                if (selectedVal === "ប្រធានផ្នែក W.H Suppervisor" || selectedVal === "ប្រធានផ្នែក Granular line") {
+                if (selectedVal === "ប្រធានក្រុម Team Leader" || selectedVal === "ប្រធានផ្នែក Granular line") {
                     if (tLaborInput) tLaborInput.value = 1;
                     grandTotal += 1;
                 } else {
@@ -820,7 +921,7 @@
             }
         }
 
-        window.onload = async function() {
+        window.onload = async function () {
             applySavedTheme();
             displayUserInfo();
             try {
@@ -933,4 +1034,5 @@
     </script>
     <script type="module" src="assets/js/firebase-data.js"></script>
 </body>
+
 </html>
