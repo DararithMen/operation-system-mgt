@@ -666,13 +666,15 @@
             <div class="signature-inner">
                 <div>Prepared by</div>
                 <div style="height: 28px;"></div>
-               <div>
+
+                <div>
                     <select type="text" class="editable-cell font-bold" id="preparedName" value="Name: Men Dararith"
                         oninput="saveToLocalStorage()">
                         <option value="1">Name: មឿន មិត្ត</option>
-                        <option value="2">Name: ជួន រុំ</option></select>
+                        <option value="2">Name: ជួន រុំ</option>
+                    </select>
                 </div>
-                
+
                 <div><input type="text" class="editable-cell" id="preparedPos" value="Team Leader"
                         oninput="saveToLocalStorage()"></div>
             </div>
@@ -701,6 +703,7 @@
                 themeIcon.className = isDark ? 'ri-sun-line' : 'ri-moon-clear-fill';
             }
         }
+
 
         // Form Script Logic
         const workOptionsList = [
@@ -989,6 +992,9 @@
                 localStorage.setItem('heritage_daily_report', serializedData);
                 statusEl.style.color = "#16a34a";
                 statusEl.innerText = "រក្សាទុកក្នុង Cloud ជោគជ័យ!";
+                if (window.parent !== window) {
+                    window.parent.postMessage({ type: 'daily-report-submitted' }, window.location.origin);
+                }
             } catch (error) {
                 statusEl.style.color = "#dc2626";
                 statusEl.innerText = "Cloud មិនបានរក្សាទុកទេ: " + error.message;
