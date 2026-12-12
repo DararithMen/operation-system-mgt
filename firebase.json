@@ -3,8 +3,8 @@
     "rules": "database.rules.json"
   },
   "hosting": {
-    "site": "operations-system-mgt",
-    "public": ".",
+    "site": "operations-databases-mgt",
+    "public": "public",
     "ignore": [
       "firebase.json",
       "database.rules.json",
